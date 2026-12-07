@@ -45,6 +45,14 @@ band[, instrument := factor(
   levels = c("Bass/vocal", "Guitar", "Keyboards", "Drums")
 )]
 
+# This is a visual indication of reduced involvement, not a departure date.
+# Keep the approximate transition dates fixed when the figure is regenerated.
+fading_member <- "Roald Madland"
+fade_start <- as.Date("2024-12-01")
+fade_end <- as.Date("2026-12-01")
+fade_min_alpha <- 0.06
+member_linewidth <- 5
+
 album_breaks <- as.Date(c(
   "2000-01-01", "2005-01-01", "2008-01-01",
   "2012-01-01", "2020-01-01", "2025-01-01"
@@ -83,6 +91,41 @@ cols <- c(
   "Guitar"     = "#dcc27a",
   "Keyboards"  = "#86d0aa",
   "Drums"      = "#009a99"
+)
+
+# Draw one continuous gradient to avoid seams between translucent segments.
+fading_band <- band[member == fading_member]
+fade_dates <- sort(unique(c(
+  fading_band$start,
+  fading_band$end,
+  seq(fade_start, fade_end, length.out = 101L)
+)))
+fade_dates <- fade_dates[
+  fade_dates >= fading_band$start & fade_dates <= fading_band$end
+]
+progress <- pmin(1, pmax(0,
+  as.numeric(fade_dates - fade_start) / as.numeric(fade_end - fade_start)
+))
+opacity <- 1 - (1 - fade_min_alpha) * (3 * progress^2 - 2 * progress^3)
+
+# Match geom_segment's physical linewidth, including its rounded end caps.
+line_height <- unit(member_linewidth * ggplot2::.pt / 96, "inches")
+fade_grob <- roundrectGrob(
+  width = unit(1, "npc") + line_height,
+  height = line_height,
+  r = line_height / 2,
+  name = "roald-fade",
+  gp = gpar(
+    col = NA,
+    fill = linearGradient(
+      colours = scales::alpha(cols[as.character(fading_band$instrument)], opacity),
+      stops = as.numeric(fade_dates - fading_band$start) /
+        as.numeric(fading_band$end - fading_band$start),
+      x1 = line_height / 2, y1 = 0.5,
+      x2 = unit(1, "npc") - line_height / 2, y2 = 0.5,
+      extend = "pad"
+    )
+  )
 )
 
 ping_dark_theme <- function(base_size = 18, base_family = "serif") {
@@ -126,7 +169,18 @@ p <- ggplot(
     colour = instrument
   )
 ) +
-  geom_segment(linewidth = 5, lineend = "round") +
+  geom_segment(
+    data = band[member != fading_member],
+    linewidth = member_linewidth,
+    lineend = "round"
+  ) +
+  annotation_custom(
+    fade_grob,
+    xmin = as.numeric(fading_band$start), xmax = as.numeric(fading_band$end),
+    ymin = as.numeric(fading_band$member) - 0.5,
+    ymax = as.numeric(fading_band$member) + 0.5
+  ) +
+  scale_y_discrete(drop = FALSE) +
   labs(
     title = "Ping",
     subtitle = "Members & Albums",
@@ -153,6 +207,8 @@ dir.create("images", showWarnings = FALSE)
 ggsave(
   filename = "images/ping-members-albums.png",
   plot = p,
+  device = grDevices::png,
+  type = "cairo",
   width = 13,
   height = 6.2,
   dpi = 200,
