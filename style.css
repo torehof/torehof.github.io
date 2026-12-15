@@ -235,3 +235,33 @@ p code { overflow-wrap: anywhere; }
   .publication-list li { break-inside: avoid; }
   .code-block { color: black; background: white; border: 1px solid #ccc; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+/* Language choices are separate from the main page navigation. */
+.header-inner { position: relative; }
+.language-switch {
+  position: absolute;
+  top: -1.25rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  font-size: 0.82rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.language-switch a,
+.language-switch [aria-current] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.language-switch [aria-current] { font-weight: 700; }
+.language-switch .language-separator { opacity: 0.8; }
+@media (max-width: 540px) {
+  .language-switch { position: static; align-self: flex-end; margin-top: -0.9rem; }
+}
+@media print {
+  .language-switch { display: none; }
+}
