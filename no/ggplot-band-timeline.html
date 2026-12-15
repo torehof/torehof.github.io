@@ -43,7 +43,7 @@
   <main id="main-content">
     <section class="card" aria-labelledby="tutorial-heading">
       <h2 id="tutorial-heading">Lag en tidslinje for et band med ggplot2</h2>
-      <p>Denne veiledningen viser hvordan du lager en bandtidslinje som et Gantt-diagram i <code>ggplot2</code>. Figuren kombinerer tykke linjer med avrundede ender for medlemsperiodene, et egendefinert mørkt tema og albumomslag langs x-aksen med <code>ggtext::element_markdown()</code>.</p>
+      <p>Slik lager du en tidslinje for et band i <code>ggplot2</code>. De tykke, avrundede linjene viser når hver musiker var med. Figuren har et mørkt tema, og albumomslagene langs x-aksen er lagt inn med <code>ggtext::element_markdown()</code>.</p>
       <p>Slik er figuren bygget opp:</p>
       <ul>
         <li>bruk én rad per medlemsperiode</li>
@@ -52,7 +52,7 @@
         <li>bruk HTML-bildeetiketter til albumomslagene langs aksen</li>
       </ul>
       <p><code>Sys.Date()</code> gir dagens dato når R-koden kjøres. Her brukes den som sluttdato for nåværende bandmedlemmer, slik at tidslinjen oppdateres hver gang figuren lages på nytt.</p>
-      <p>Linjen som gradvis tones ned, viser mindre aktivitet i bandet den siste tiden, uten at medlemskapet er avsluttet. Overgangen bruker gradvis økende gjennomsiktighet over en fast, omtrentlig periode. Figuren eksporteres med Cairo slik at overgangen vises riktig.</p>
+      <p>Linjen som blir svakere, viser at et bandmedlem har vært mindre aktivt, men fortsatt er med. Datoene for overgangen er omtrentlige, men ligger fast når figuren oppdateres. Jeg bruker Cairo til å eksportere figuren slik at nedtoningen vises riktig.</p>
     </section>
 
     <section class="card figure-showcase" aria-labelledby="figure-heading">
@@ -67,7 +67,7 @@
 
     <section class="card" aria-labelledby="code-heading">
       <h2 id="code-heading">Kode</h2>
-      <p>Eksemplet bruker albumomslag fra mappen <code>images/album-covers</code> på <a href="https://github.com/torehof/torehof.github.io/tree/main/images/album-covers">nettstedets GitHub-repositorium</a>.</p>
+      <p>Eksemplet bruker albumomslag fra mappen <code>images/album-covers</code> i <a href="https://github.com/torehof/torehof.github.io/tree/main/images/album-covers">nettstedets kodebase på GitHub</a>.</p>
       <pre class="code-block" tabindex="0" aria-label="R-kode for bandtidslinjen. Bla vannrett for å lese lange linjer."><code>library(data.table)
 library(ggplot2)
 library(ggtext)
@@ -288,7 +288,7 @@ ggsave(
 
     <section class="card" aria-labelledby="notes-heading">
       <h2 id="notes-heading">Merknader</h2>
-      <p>Fargene er valgt for denne figuren. De er forholdsvis lette å skille, men paletten er ikke spesielt utviklet for fargeblinde. Til figurer med kategorier er det ofte bedre å bruke en palett som er laget for god tilgjengelighet.</p>
+      <p>Fargene er valgt for denne figuren. Hvis farger skal skille kategorier fra hverandre, er det bedre å velge en palett som er testet for ulike typer fargesyn.</p>
     </section>
   </main>
 
