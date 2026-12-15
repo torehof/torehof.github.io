@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nb">
+<script data-goatcounter="https://torehof.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>  
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andre interesser | Tore Hofstad</title>
+  <meta name="description" content="Musikk med Ping, albumet Songs from the Nebula og en interaktiv R Shiny-app for å utforske filmkåringen til Sight &amp; Sound fra 2022.">
+  <meta name="author" content="Tore Hofstad">
+  <link rel="canonical" href="https://torehof.github.io/no/other.html">
+  <link rel="alternate" hreflang="en" href="https://torehof.github.io/other.html">
+  <link rel="alternate" hreflang="nb" href="https://torehof.github.io/no/other.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Andre interesser | Tore Hofstad">
+  <meta property="og:description" content="Musikk med Ping, albumet Songs from the Nebula og en interaktiv R Shiny-app for å utforske filmkåringen til Sight &amp; Sound fra 2022.">
+  <meta property="og:url" content="https://torehof.github.io/no/other.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261022-2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="identity">
+        <a class="site-name" href="index.html">Tore Hofstad</a>
+        <h1>Andre interesser</h1>
+      </div>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="index.html">Forside</a>
+        <a href="research.html">Forskning</a>
+        <a href="media.html">Medier</a>
+        <a href="other.html" aria-current="page">Andre interesser</a>
+        <a href="ggplot-band-timeline.html">ggplot2-veiledning</a>
+        <a href="../other.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="card" id="music" aria-labelledby="music-heading">
+      <h2 id="music-heading">Musikk</h2>
+      <div class="music-layout">
+        <div>
+          <p>Utenom forskningen spiller jeg i <a href="http://www.thepingpage.com">Ping</a>. Hør albumet vårt <a href="https://orcd.co/ping-nebula"><em>Songs from the Nebula</em></a>.</p>
+          <p>Musikken dukker også opp i arbeidet mitt med datavisualisering. I <a href="ggplot-band-timeline.html">ggplot2-veiledningen</a> viser jeg hvordan du kan lage en tidslinje over Pings bandmedlemmer og album.</p>
+        </div>
+        <a class="album-art" href="https://orcd.co/ping-nebula">
+          <img src="../images/album-covers/PING_Songs_From_The_Nebula.jpg" width="180" height="180" alt="Hør Songs from the Nebula av Ping" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="film" aria-labelledby="film-heading">
+      <h2 id="film-heading">Film</h2>
+      <h3>Utforsk <em>Sight &amp; Sounds</em> kåring av tidenes beste filmer fra 2022</h3>
+      <p>Se rangeringen og hva hver enkelt stemte på. Filtrer filmene etter tiår, land eller sjanger, og lag din egen topp ti for å finne dem som stemte mest likt deg.</p>
+      <p><a class="button-link" href="https://tore-hofstad.shinyapps.io/sight_and_sound/">Åpne den interaktive filmappen <span aria-hidden="true">→</span></a></p>
+      <p>Jeg har vært filminteressert hele livet. Da British Film Institute publiserte resultatene fra <em>Sight &amp; Sounds</em> filmkåring i 2022, ville jeg ha noe mer enn en statisk liste å utforske. Resultatet ble en interaktiv Shiny-app i R med over 21 000 enkeltstemmer fordelt på over 4 500 filmer.</p>
+      <p>Appen var også en måte å utforske mulighetene for datavisualisering i R og Shiny på. Jeg bygde den med hjelp fra <a href="https://claude.ai">Claude</a>. Hele kildekoden ligger i selve appen og kan brukes som utgangspunkt for lignende prosjekter.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© <span id="year">2026</span> Tore Hofstad</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
